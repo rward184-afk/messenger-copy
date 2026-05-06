@@ -1,0 +1,17 @@
+<html>
+  <body style="font-family: sans-serif; padding: 20px; text-align: center;">
+    <h3>Ready to send your message</h3>
+    <p>Tap the button below to copy the text and open Messenger.</p>
+
+    <button onclick="
+      const params = new URLSearchParams(window.location.search);
+      const text = params.get('text') || '';
+      navigator.clipboard.writeText(text)
+        .then(() => { window.location.href='fb-messenger://'; })
+        .catch(() => { window.location.href='fb-messenger://'; });
+    "
+    style="padding: 14px 22px; font-size: 18px; border-radius: 8px;">
+      Copy & Open Messenger
+    </button>
+  </body>
+</html>
